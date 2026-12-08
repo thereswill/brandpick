@@ -127,6 +127,9 @@ section{padding:56px 0}
 .mailbox h3{font-size:16px;margin-bottom:4px}
 .mailbox .to{font-size:14px;color:var(--ink2)}
 .mailbox .to b{color:var(--ink)}
+.inapp{margin:14px 0 4px;padding:14px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:14px;line-height:1.55}
+.inapp[hidden],.btn[hidden]{display:none!important}
+.inapp p{margin-bottom:10px;color:var(--ink2)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .ok{color:#14803C;font-weight:700;font-size:14px}
 .prev{margin-top:14px;font-size:13px;color:var(--gray);white-space:pre-wrap;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
@@ -151,13 +154,15 @@ section{padding:56px 0}
   <div class="mailbox">
    <h3>메일로 보내기</h3>
    <p class="to">받는 사람 <b>mkt_team@theres.co</b></p>
+   <div class="inapp" id="inapp" hidden><p>카카오톡 안에서는 메일 앱이 열리지 않을 수 있습니다. 아래 버튼으로 기본 브라우저에서 열면 메일 작성창이 정상적으로 열립니다.</p><a class="btn btn-acc" id="ext" href="#">기본 브라우저로 열기</a></div>
    <div class="row">
     <a class="btn btn-acc" id="mailto" href="#">메일 작성창 열기</a>
     <a class="btn btn-line" id="gmail" href="#" target="_blank" rel="noopener">Gmail로 열기</a>
     <button class="btn btn-line" id="copy" type="button">내용 복사</button>
+    <button class="btn btn-line" id="copyaddr" type="button">메일 주소 복사</button>
     <span class="ok" id="ok" role="status"></span>
    </div>
-   <p class="hint" style="margin-top:10px">버튼이 열리지 않으면 내용을 복사해서 위 주소로 보내주세요.</p>
+   <p class="hint" style="margin-top:10px">버튼이 열리지 않으면 [메일 주소 복사]와 [내용 복사]를 눌러 메일 앱에 붙여넣어 보내주세요.</p>
    <div class="prev" id="prev" aria-label="메일 내용 미리보기"></div>
   </div>
  </div>
@@ -222,11 +227,24 @@ function build(){
  $('ok').textContent='';
 }
 document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',build));build();
-$('mailto').addEventListener('click',()=>{$('ok').textContent='메일 작성창이 열리지 않으면 Gmail 버튼이나 내용 복사를 이용해주세요.'});
+const UA=navigator.userAgent||'';
+const IN_KAKAO=/KAKAOTALK/i.test(UA),IS_MOBILE=/Android|iPhone|iPad|iPod/i.test(UA);
+if(IS_MOBILE)$('gmail').hidden=true;
+if(IN_KAKAO){$('inapp').hidden=false;$('ext').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0])}
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');document.body.removeChild(a);return ok}catch(e){return false}
+}
+function selectPrev(){const r=document.createRange();r.selectNodeContents($('prev'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
+$('mailto').addEventListener('click',()=>{$('ok').textContent=IN_KAKAO?'열리지 않으면 [메일 주소 복사]를 이용해주세요.':'작성창이 열리지 않으면 [내용 복사]를 이용해주세요.'});
 $('copy').onclick=async()=>{
  const t='받는 사람: '+TO+'\n제목: '+SUBJ+'\n\n'+BODY;
- try{await navigator.clipboard.writeText(t);$('ok').textContent='복사했습니다. 메일에 붙여넣어 보내주세요.'}
- catch(e){const r=document.createRange();r.selectNodeContents($('prev'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('ok').textContent='내용을 선택했습니다. 길게 눌러 복사해주세요.'}
+ if(await copyText(t)){$('ok').textContent='내용을 복사했습니다. 메일 앱에 붙여넣어 보내주세요.'}
+ else{selectPrev();$('ok').textContent='내용을 선택했습니다. 길게 눌러 복사해주세요.'}
+};
+$('copyaddr').onclick=async()=>{
+ if(await copyText(TO)){$('ok').textContent='메일 주소를 복사했습니다: '+TO}
+ else{$('ok').textContent='주소를 길게 눌러 복사해주세요: '+TO}
 };
 </script>
 </body>
