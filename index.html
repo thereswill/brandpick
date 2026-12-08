@@ -185,6 +185,11 @@ section{padding:56px 0}
  body.has-sticky{padding-bottom:84px}
 }
 @media (min-width:761px){.sticky{display:none!important}}
+
+.stepttl{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;margin:0 0 12px;color:var(--ink)}
+.stepttl .n{flex:none;width:26px;height:26px;border-radius:50%;background:#000;color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
+.stepttl.s3{margin:22px 0 0}.stepttl.s3+.btn{margin-top:12px}
+.field label.stepttl{display:flex;font-size:17px;margin-bottom:10px}
 .btn-soft{background:#EDEDED;color:#555}.btn-soft:hover{background:#E2E2E2}
 .btn-sm{min-height:40px;padding:0 18px;font-size:14px}
 .mailbox .row.main{justify-content:center;flex-wrap:nowrap;gap:8px;margin-top:14px}
@@ -198,7 +203,7 @@ section{padding:56px 0}
 .vplay[hidden]{display:none}
 @media (max-width:480px){.mailbox{padding:16px}.mailbox .row.main .btn{font-size:14px;min-height:48px}}
 .inapp{margin:14px 0 4px;padding:14px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:14px;line-height:1.55}
-.inapp[hidden],.btn[hidden]{display:none!important}
+.inapp[hidden],.btn[hidden],.lnk2[hidden]{display:none!important}
 .inapp p{margin-bottom:10px;color:var(--ink2)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .ok{color:#14803C;font-weight:700;font-size:14px}
@@ -222,18 +227,19 @@ section{padding:56px 0}
 
  <div id="sendform">
  <p class="sec-p">방식을 고르고 회사명만 적으면 메일 작성창이 채워진 상태로 열립니다.</p>
- <div class="chips"><span class="chip on">1 방식</span><span class="chip on">2 회사명</span><span class="chip">3 보내기</span></div>
+ <h3 class="stepttl"><span class="n">1</span>방식 선택</h3>
  <div class="opts" role="radiogroup" aria-label="회신 방식">
   <label class="opt"><input type="radio" name="mode" value="home" checked><span class="tag">가장 빠름</span><h3>홈페이지 영상 사용 동의</h3><p>공식 홈페이지의 브랜드 영상을 데얼스가 가져다 씁니다.</p></label>
   <label class="opt"><input type="radio" name="mode" value="file"><span class="tag">화질 유지</span><h3>원본 영상 직접 보내기</h3><p>메일 첨부 또는 대용량 공유 링크(구글 드라이브 등)로 보내주세요.</p></label>
  </div>
  <div class="form">
-  <div class="field"><label for="co">회사명 (또는 브랜드명)</label><input type="text" id="co" autocomplete="organization" placeholder="회사명을 입력해주세요"></div>
+  <div class="field"><label for="co" class="stepttl"><span class="n">2</span>회사명 (또는 브랜드명)</label><input type="text" id="co" autocomplete="organization" placeholder="회사명을 입력해주세요"></div>
   <details class="more"><summary>영상 위치·전달 사항 적기 (선택)</summary>
    <div class="field" id="urlf"><label for="url">홈페이지 영상 위치</label><input type="text" id="url" inputmode="url" placeholder="영상이 있는 홈페이지 주소"><p class="hint">비워두시면 데얼스가 공식 홈페이지에서 직접 찾습니다.</p></div>
    <div class="field" id="linkf" hidden><label for="link">영상 파일 링크</label><input type="text" id="link" inputmode="url" placeholder="구글 드라이브 등 대용량 공유 링크"><p class="hint">비워두시면 작성창에서 파일을 직접 첨부해주세요.</p></div>
    <div class="field"><label for="memo">전달 사항</label><textarea id="memo" placeholder="사용 시 참고할 점이 있으면 적어주세요"></textarea></div>
   </details>
+  <h3 class="stepttl s3"><span class="n">3</span>메일 보내기</h3>
   <a class="btn btn-acc btn-xl" id="mailto" href="#">메일 보내기</a>
   <p class="to2">받는 사람 <b>mkt_team@theres.co</b> <button class="lnk2" id="copyaddr" type="button">복사</button></p>
   <p class="note2">작성창이 안 열리나요? <button class="lnk2" id="copy" type="button">메일 내용 복사</button> <a class="lnk2" id="gmail" href="#" target="_blank" rel="noopener">Gmail로 열기</a></p>
