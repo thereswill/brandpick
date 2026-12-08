@@ -36,6 +36,7 @@ p{margin:0}a{color:inherit}
 <div class="topgate" id="topgate" hidden>
  <p><b>카카오톡 안에서는 메일 앱이 열리지 않습니다.</b><br>회신하실 때는 기본 브라우저(Safari/Chrome)로 열어주세요.</p>
  <a class="btn btn-acc" id="ext0" href="#">기본 브라우저로 열기</a>
+ <p class="tgnote">안 열리나요? <button class="lnk2 lt" id="copypage" type="button">페이지 주소 복사</button></p><span class="ok tgok" id="ok2" role="status"></span>
 </div>
 
 
@@ -190,6 +191,7 @@ section{padding:56px 0}
 .stepttl .n{flex:none;width:26px;height:26px;border-radius:50%;background:#000;color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
 .stepttl.s3{margin:22px 0 0}.stepttl.s3+.btn{margin-top:12px}
 .field label.stepttl{display:flex;font-size:17px;margin-bottom:10px}
+.tgnote{margin-top:8px;font-size:13px;color:#bbb}.lnk2.lt{color:#fff;padding:6px 4px}.tgok{display:block;font-size:12px;color:#ddd;margin-top:4px}
 .btn-soft{background:#EDEDED;color:#555}.btn-soft:hover{background:#E2E2E2}
 .btn-sm{min-height:40px;padding:0 18px;font-size:14px}
 .mailbox .row.main{justify-content:center;flex-wrap:nowrap;gap:8px;margin-top:14px}
@@ -203,7 +205,7 @@ section{padding:56px 0}
 .vplay[hidden]{display:none}
 @media (max-width:480px){.mailbox{padding:16px}.mailbox .row.main .btn{font-size:14px;min-height:48px}}
 .inapp{margin:14px 0 4px;padding:14px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:14px;line-height:1.55}
-.inapp[hidden],.btn[hidden],.lnk2[hidden]{display:none!important}
+.inapp[hidden],.btn[hidden],.lnk2[hidden],.note2[hidden]{display:none!important}
 .inapp p{margin-bottom:10px;color:var(--ink2)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .ok{color:#14803C;font-weight:700;font-size:14px}
@@ -216,14 +218,6 @@ section{padding:56px 0}
 <section class="send" id="send">
   <div class="wrap">
  <h2 class="sec-h">회신은 1분이면 끝납니다</h2>
-
- <div class="gate" id="gate" hidden>
-  <div class="stp"><span class="n">1</span><div><b>기본 브라우저로 열기</b><p>카카오톡 안에서는 메일 앱이 열리지 않습니다. 기본 브라우저에서 열면 메일이 바로 열립니다. 열린 화면에서 회사명을 적어주세요.</p></div></div>
-  <a class="btn btn-acc btn-xl" id="ext" href="#">기본 브라우저로 열기</a>
-  <p class="note">안 열리나요? <button class="lnk2" id="copypage" type="button">페이지 주소 복사</button> 후 Safari/Chrome에 붙여넣어 주세요.</p>
-  <div class="stp dim"><span class="n">2</span><div><b>방식과 회사명을 고르고 메일 보내기</b><p>열린 화면에서 이어서 진행합니다.</p></div></div>
-  <span class="ok" id="ok2" role="status"></span>
- </div>
 
  <div id="sendform">
  <p class="sec-p">방식을 고르고 회사명만 적으면 메일 작성창이 채워진 상태로 열립니다.</p>
@@ -241,6 +235,8 @@ section{padding:56px 0}
   </details>
   <h3 class="stepttl s3"><span class="n">3</span>메일 보내기</h3>
   <a class="btn btn-acc btn-xl" id="mailto" href="#">메일 보내기</a>
+  <a class="btn btn-acc btn-xl" id="ext" href="#" hidden>기본 브라우저에서 메일 보내기</a>
+  <p class="note2" id="kknote" hidden>카카오톡에서는 메일 앱이 열리지 않습니다. 입력하신 내용 그대로 기본 브라우저로 이동합니다.</p>
   <p class="to2">받는 사람 <b>mkt_team@theres.co</b> <button class="lnk2" id="copyaddr" type="button">복사</button></p>
   <p class="note2">작성창이 안 열리나요? <button class="lnk2" id="copy" type="button">메일 내용 복사</button> <a class="lnk2" id="gmail" href="#" target="_blank" rel="noopener">Gmail로 열기</a></p>
   <div class="guide" id="guide" hidden><b>메일 앱이 열렸나요?</b> 열리지 않았다면 두 단계로 보내주세요.<br>1. <b>메일 내용 복사</b> 누르기<br>2. 메일 앱에 붙여넣어 <b>mkt_team@theres.co</b>로 보내기</div>
@@ -321,11 +317,21 @@ function build(){
  $('gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+s+'&body='+encodeURIComponent(BODY);
  $('ok').textContent='';
 }
+(function(){const q=new URLSearchParams(location.search);
+ const m=q.get('m');if(m){const r=document.querySelector('input[name=mode][value='+(m==='file'?'file':'home')+']');if(r)r.checked=true}
+ [['co','co'],['url','u'],['link','l'],['memo','memo']].forEach(([id,k])=>{const v=q.get(k);if(v)$(id).value=v});
+ if(q.get('u')||q.get('l')||q.get('memo')){const d=document.querySelector('details.more');if(d)d.open=true}
+})();
 document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',build));build();
 const UA=navigator.userAgent||'';
 const IN_KAKAO=/KAKAOTALK/i.test(UA),IS_MOBILE=/Android|iPhone|iPad|iPod/i.test(UA);
 if(IS_MOBILE)$('gmail').hidden=true;
-if(IN_KAKAO){$('gate').hidden=false;$('sendform').hidden=true;$('ext').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]+'#send')}
+function extUrl(){const base=location.href.split('#')[0].split('?')[0];
+ const q=new URLSearchParams({m:mode()});const v={co:$('co').value.trim(),u:$('url').value.trim(),l:$('link').value.trim(),memo:$('memo').value.trim()};
+ Object.keys(v).forEach(k=>{if(v[k])q.set(k,v[k])});
+ return 'kakaotalk://web/openExternal?url='+encodeURIComponent(base+'?'+q.toString()+'#send')}
+function updateExt(){if(!IN_KAKAO)return;const u=extUrl();$('ext').href=u;$('ext0').href=u;const s=$('stk');if(s)s.href=u}
+if(IN_KAKAO){$('mailto').hidden=true;$('ext').hidden=false;$('kknote').hidden=false;document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',updateExt));updateExt()}
 async function copyText(t){
  try{await navigator.clipboard.writeText(t);return true}catch(e){}
  try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');document.body.removeChild(a);return ok}catch(e){return false}
@@ -348,11 +354,11 @@ $('copypage').onclick=async()=>{
  else{$('ok2').textContent='주소를 길게 눌러 복사해주세요: '+u}
 };
 
-if(IN_KAKAO){$('topgate').hidden=false;$('ext0').href=$('ext').href}
+if(IN_KAKAO){$('topgate').hidden=false;updateExt()}
 (function(){
  if(!IS_MOBILE)return;
  const st=$('sticky'),stk=$('stk'),send=$('send');
- if(IN_KAKAO){stk.textContent='기본 브라우저로 열기';stk.href=$('ext').href}
+ if(IN_KAKAO){stk.textContent='기본 브라우저에서 메일 보내기';stk.href=$('ext').href}
  else{stk.textContent='메일 보내기';stk.addEventListener('click',e=>{e.preventDefault();$('mailto').click()})}
  const main=IN_KAKAO?$('ext'):$('mailto');
  let inSend=false,mainVis=false,typing=false;
@@ -364,7 +370,7 @@ if(IN_KAKAO){$('topgate').hidden=false;$('ext0').href=$('ext').href}
  document.addEventListener('focusin',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='radio'){typing=true;upd()}});
  document.addEventListener('focusout',()=>{typing=false;upd()});
 })();
-$('co').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('mailto').click()}});
+$('co').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(IN_KAKAO?$('ext'):$('mailto')).click()}});
 </script>
 </body>
 </html>
