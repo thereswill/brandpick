@@ -56,7 +56,6 @@ p{margin:0}a{color:inherit}
 .lead{margin-top:18px;color:#D9D9D9;font-size:17px;max-width:34em}
 .hello{margin-top:22px;padding:14px 16px;border-left:3px solid var(--acc);background:#141414;font-size:15px}
 .hello[hidden]{display:none}
-.hero-due{margin:-6px 0 26px;display:inline-flex;align-items:center;gap:10px;background:transparent;border:1.5px solid var(--dueBg,var(--acc));color:var(--dueFg,var(--acc));font-weight:700;font-size:18px;line-height:1.3;padding:9px 16px;border-radius:8px;box-shadow:none}.hero-due[hidden]{display:none}.hero-due .dn{background:#fff;color:var(--dueBg,var(--acc));font-size:14px;font-weight:800;padding:2px 10px;border-radius:999px;font-variant-numeric:tabular-nums}@media (max-width:520px){.hero-due{font-size:15px;padding:8px 12px;gap:8px}}
 .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;text-decoration:none}
 .btn-acc{background:var(--acc);color:#fff}.btn-acc:hover{background:var(--acc-d)}
@@ -67,11 +66,19 @@ p{margin:0}a{color:inherit}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;background:#000;display:block}
 @media (max-width:820px){.hero-grid{grid-template-columns:1fr}.phone-col{order:-1;margin-bottom:8px}.top{margin-bottom:24px}}
 @media (max-width:520px){.brandmark img{height:17px}.brandmark .eb{font-size:12px}.dday{font-size:12px}}
+
+.hero .top{margin-bottom:0!important}.dueX{display:flex;align-items:center;gap:16px;border-bottom:1px solid #2A2A2A;padding:16px 0;margin-bottom:30px}.dueX[hidden]{display:none}
+.dueX strong{flex:none;font-size:44px;font-weight:800;line-height:1;color:var(--dueFg,var(--acc));letter-spacing:-.04em;white-space:nowrap}.dueX strong s{text-decoration:none;display:inline-block;margin:0 .04em}
+.dueX .vr{flex:none;width:1px;align-self:stretch;background:#3A3A3A}
+.dueX .k{display:block;font-size:12px;font-weight:700;color:var(--mute);line-height:1.3}
+.dueX .dt{display:block;font-size:18px;font-weight:700;color:#fff;line-height:1.35}
+@media (max-width:520px){.dueX strong{font-size:40px}.dueX .dt{font-size:17px}}
+.meta .due .dd2 em{background:none;color:var(--dueFg2,var(--acc-d));padding:0;margin-left:10px;font-size:20px;font-weight:800;vertical-align:baseline;letter-spacing:-.01em}.meta .due{border-style:solid}
 </style>
 <header class="hero">
   <div class="wrap">
   <div class="top"><div class="brandmark"><img src="theres_logo.png" alt="Theres"><span class="bar"></span><span class="eb">브랜드픽</span></div><div class="dday" id="dday">회신 마감 12월 16일(수)</div></div>
-  <div class="hero-due" id="heroDue" hidden></div>
+  <div class="dueX" id="heroDue" hidden></div>
   <div class="hero-grid">
    <div>
     <p class="eyebrow">Theres | Brand Pick</p>
@@ -281,7 +288,7 @@ const TO='mkt_team@theres.co';
 const $=id=>document.getElementById(id);
 const DEAD=new Date('2026-12-16T23:59:59+09:00');
 (function(){const k=new Date(Date.now()+9*36e5),t=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()),d=Math.round((Date.UTC(2026,11,16)-t)/864e5);$('dday').innerHTML=(innerWidth<520?'~12/16(수)':'회신 마감 12월 16일(수)')+(d>0?'<strong>D-'+d+'</strong>':d===0?'<strong>D-DAY</strong>':'')})();
-(function(){const k=new Date(Date.now()+9*36e5),t=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()),d=Math.round((Date.UTC(2026,11,16)-t)/864e5);if(d<0)return;if(d<=3)document.documentElement.style.setProperty('--dueBg','#E0301E');document.documentElement.style.setProperty('--dueFg','#FF5A47');const tag=d===0?'D-DAY':'D-'+d,h=$('heroDue'),s=$('stkDue');if(h){h.innerHTML=(d===0?'오늘 마감':d===1?'내일(12/16) 마감':'12월 16일(수)까지 회신')+'<span class="dn">'+tag+'</span>';h.hidden=false}if(s){s.textContent='⏰ '+(d===0?'오늘 마감':d===1?'내일 마감':'12/16(수) 마감')+' · '+tag;s.hidden=false}})();
+(function(){const k=new Date(Date.now()+9*36e5),t=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()),d=Math.round((Date.UTC(2026,11,16)-t)/864e5);if(d<0)return;const R=document.documentElement.style;if(d<=3){R.setProperty('--dueBg','#E0301E');R.setProperty('--dueFg','#FF5A47');R.setProperty('--dueFg2','#E0301E')}const tag=d===0?'D-DAY':'D-'+d,h=$('heroDue'),s=$('stkDue');if(s){s.textContent='⏰ '+(d===0?'오늘 마감':d===1?'내일 마감':'12/16(수) 마감')+' · '+tag;s.hidden=false}if(h){h.innerHTML='<strong>'+tag.replace('-','<s>\u2013</s>')+'</strong><span class="vr"></span><div><span class="k">'+(d===0?'\uc624\ub298 \ub9c8\uac10':d===1?'\ub0b4\uc77c \ub9c8\uac10':'\ud68c\uc2e0 \ub9c8\uac10')+'</span><span class="dt">12\uc6d4 16\uc77c(\uc218)</span></div>';h.setAttribute('role','note');h.hidden=false}})();
 (function(){const k=new Date(Date.now()+9*36e5),t=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()),d=Math.round((Date.UTC(2026,11,16)-t)/864e5),e=$('dd2');if(e&&d>=0)e.innerHTML='12월 16일(수)<em>'+(d>0?'D-'+d:'D-DAY')+'</em>'})();
 let who=null;
 
